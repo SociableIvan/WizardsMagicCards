@@ -34,10 +34,10 @@ struct Onboarding2View: View {
                     Spacer()
                 }
                        
-                selectableImageButton(title: "Experienced", isSelected: $button1)
-                selectableImageButton(title: "With an average level", isSelected: $button2, fontSize: 20)
-                selectableImageButton(title: "I'm studying", isSelected: $button3)
-                selectableImageButton(title: "Newbie in tarot", isSelected: $button4)
+                selectableImageButton(title: "Experienced", isSelected: $button1, selectedImage: "btn2", normalImage: "btn2gray") {}
+                selectableImageButton(title: "With an average level", isSelected: $button2, selectedImage: "btn2", normalImage: "btn2gray", fontSize: 20) {}
+                selectableImageButton(title: "I'm studying", isSelected: $button3, selectedImage: "btn2", normalImage: "btn2gray") {}
+                selectableImageButton(title: "Newbie in tarot", isSelected: $button4, selectedImage: "btn2", normalImage: "btn2gray") {}
                 
                 Spacer()
             }

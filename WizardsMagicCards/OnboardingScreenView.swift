@@ -9,7 +9,7 @@ import SwiftUI
 
 struct OnboardingScreenView: View {
     
-    @State private var currentPage = 4
+    @State private var currentPage = 0
     private let totalPages = 5
         
     var body: some View {

@@ -35,12 +35,24 @@ struct Onboarding1View: View {
                     Spacer()
                 }
                        
-                selectableImageButton(title: "Learn Tarot", isSelected: $s1)
-                selectableImageButton(title: "Search for answers", isSelected: $s2)
-                selectableImageButton(title: "Develop intuition", isSelected: $s3)
-                selectableImageButton(title: "Find Spiritual\n Guidance", isSelected: $s4, fontSize: 20)
-                selectableImageButton(title: "Increase Self\nAwareness", isSelected: $s5, fontSize: 20)
-                selectableImageButton(title: "Have fun", isSelected: $s6)
+                selectableImageButton(title: "Learn Tarot", isSelected: $s1, selectedImage: "btn2", normalImage: "btn2gray") {
+                    
+                }
+                selectableImageButton(title: "Search for answers", isSelected: $s2, selectedImage: "btn2", normalImage: "btn2gray") {
+                    
+                }
+                selectableImageButton(title: "Develop intuition", isSelected: $s3, selectedImage: "btn2", normalImage: "btn2gray") {
+                    
+                }
+                selectableImageButton(title: "Find Spiritual\n Guidance", isSelected: $s4, selectedImage: "btn2", normalImage: "btn2gray", fontSize: 20) {
+                    
+                }
+                selectableImageButton(title: "Increase Self\nAwareness", isSelected: $s5, selectedImage: "btn2", normalImage: "btn2gray", fontSize: 20) {
+                    
+                }
+                selectableImageButton(title: "Have fun", isSelected: $s6, selectedImage: "btn2", normalImage: "btn2gray") {
+                    
+                }
                 }
             .padding(.horizontal, 77)
             .padding(.bottom, 20)

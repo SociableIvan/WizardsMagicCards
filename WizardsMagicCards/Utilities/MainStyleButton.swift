@@ -12,8 +12,8 @@ struct SelectableImageButtonStyle: ButtonStyle {
 
     let isSelected: Bool
 
-    var selectedImageName: String = "btn2"
-    var normalImageName: String = "btn2gray"
+    var selectedImageName: String
+    var normalImageName: String
 
 //    var width: CGFloat = 157
 //    var height: CGFloat = 69
@@ -34,30 +34,29 @@ struct SelectableImageButtonStyle: ButtonStyle {
     }
 }
 
-//import SwiftUI
 
 @ViewBuilder
 func selectableImageButton(
     title: String,
     isSelected: Binding<Bool>,
-    fontSize: CGFloat = 27
+    selectedImage: String,
+    normalImage: String,
+    fontSize: CGFloat = 27,
+    action: @escaping () -> Void
 ) -> some View {
-    Button {
-        isSelected.wrappedValue.toggle()
-    } label: {
+    Button(action: action) {
         Text(title)
             .font(.jaini(.regular, size: fontSize))
             .foregroundColor(.white)
             .offset(y: -3)
             .multilineTextAlignment(.center)
             .lineLimit(2)
-            .lineSpacing(0)
     }
     .buttonStyle(
         SelectableImageButtonStyle(
             isSelected: isSelected.wrappedValue,
-            selectedImageName: "btn2",
-            normalImageName: "btn2gray"
+            selectedImageName: selectedImage,
+            normalImageName: normalImage
         )
     )
 }
