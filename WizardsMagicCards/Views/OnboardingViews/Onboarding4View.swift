@@ -9,7 +9,16 @@ import SwiftUI
 
 struct Onboarding4View: View {
 
-    private let mainImage = "cardSuit2"
+    @EnvironmentObject private var session: UserSession
+    
+//    private let mainImage = "cardSuit2"
+    private let fallbackImage = "cardSuit2"
+    
+    private var mainImage: String {
+        let saved = session.user?.cardSuitStyle ?? ""
+        return saved.isEmpty ? fallbackImage : saved
+    }
+    
     let onCardTap: () -> Void
 
     var body: some View {
@@ -39,5 +48,6 @@ struct Onboarding4View: View {
     ZStack {
         Color.black.ignoresSafeArea()
         Onboarding4View(onCardTap: {})
+            .environmentObject(UserSession())
     }
 }

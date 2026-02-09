@@ -9,10 +9,7 @@ import SwiftUI
 
 struct Onboarding2View: View {
     
-    @State private var button1 = false
-    @State private var button2 = false
-    @State private var button3 = false
-    @State private var button4 = false
+    @Binding var selected: Onboarding2Option?
 
     
     var body: some View {
@@ -34,10 +31,17 @@ struct Onboarding2View: View {
                     Spacer()
                 }
                        
-                selectableImageButton(title: "Experienced", isSelected: $button1, selectedImage: "btn2", normalImage: "btn2gray") {}
-                selectableImageButton(title: "With an average level", isSelected: $button2, selectedImage: "btn2", normalImage: "btn2gray", fontSize: 20) {}
-                selectableImageButton(title: "I'm studying", isSelected: $button3, selectedImage: "btn2", normalImage: "btn2gray") {}
-                selectableImageButton(title: "Newbie in tarot", isSelected: $button4, selectedImage: "btn2", normalImage: "btn2gray") {}
+                ForEach(Onboarding2Option.allCases, id: \.self) { option in
+                    selectableImageButton(
+                        title: option.title,
+                        isSelected: .constant(selected == option),
+                        selectedImage: "btn2",
+                        normalImage: "btn2gray",
+                        fontSize: option.fontSize
+                    ) {
+                        selected = option
+                    }
+                }
                 
                 Spacer()
             }
@@ -49,6 +53,30 @@ struct Onboarding2View: View {
     
 }
 
-#Preview {
-    Onboarding2View()
+//#Preview {
+//    Onboarding2View()
+//}
+
+
+enum Onboarding2Option: CaseIterable, Hashable {
+    case experienced
+    case average
+    case studying
+    case newbie
+
+    var title: String {
+        switch self {
+        case .experienced: return "Experienced"
+        case .average: return "With an average level"
+        case .studying: return "I'm studying"
+        case .newbie: return "Newbie in tarot"
+        }
+    }
+
+    var fontSize: CGFloat {
+        switch self {
+        case .average: return 20
+        default: return 27
+        }
+    }
 }

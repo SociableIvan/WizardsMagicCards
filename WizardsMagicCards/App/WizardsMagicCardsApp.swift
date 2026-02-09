@@ -10,9 +10,13 @@ import SwiftUI
 @main
 struct WizardsMagicCardsApp: App {
     
+    @StateObject private var session = UserSession()
+    
     var body: some Scene {
         WindowGroup {
-            OnboardingScreenView()
+//            OnboardingScreenView()
+            MainTabView()
+                .environmentObject(session)
         }
     }
 }

@@ -10,6 +10,9 @@ import SwiftUI
 struct Onboarding5View: View {
 
     private let mainImage = "cardDeath"
+    
+    let onStart: () -> Void
+
 
     var body: some View {
         VStack(spacing: 0) {
@@ -76,7 +79,7 @@ struct Onboarding5View: View {
             
             
             Button {
-                
+                onStart()
             } label: {
                 ZStack {
                     Image("btn1")
@@ -135,8 +138,6 @@ struct Onboarding5View: View {
 
 #Preview {
 //    ZStack {
-//        Color.black.ignoresSafeArea()
 //        Onboarding5View()
 //    }
-    OnboardingScreenView()
 }

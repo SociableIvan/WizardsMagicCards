@@ -5,25 +5,28 @@
 //  Created by Ivan Solohub on 04.02.2026.
 //
 
+
 import SwiftUI
 
 struct IntroductionScreenView: View {
-    
-    @State private var currentPage = 4
+
+    @EnvironmentObject private var session: UserSession
+
+    @State private var currentPage: Step = .name
+
+    // MARK: - State
+
     @State private var inputedName: String = ""
     @State private var inputedJob: String = ""
     @State private var selectedGender: Gender = .male
     @State private var selectedBirthday: Date = .now
     @State private var showBirthdayPicker = false
-    
     @State private var selectedMaterialStatus: MaterialStatus? = nil
-    
-    private let totalPages = 5
-    
+
     private var dayString: String { dateFormatter.string(from: selectedBirthday).components(separatedBy: ".")[0] }
     private var monthString: String { dateFormatter.string(from: selectedBirthday).components(separatedBy: ".")[1] }
     private var yearString: String { dateFormatter.string(from: selectedBirthday).components(separatedBy: ".")[2] }
-    
+
     private var dateFormatter: DateFormatter {
         let df = DateFormatter()
         df.locale = .current
@@ -31,89 +34,152 @@ struct IntroductionScreenView: View {
         df.dateFormat = "dd.MM.yyyy"
         return df
     }
-    
-    
-    
+
+    // MARK: - Body
+
     var body: some View {
-        if currentPage == 4 {
-            ZStack {
-                Image("mainBGImage")
-                    .resizable()
-                    .ignoresSafeArea()
-                
-                VStack(spacing: 0) {
-                    PageIndicatorView(currentPage: currentPage)
-                    titleText
-                    Spacer()
-                    
-                    ScrollViewReader { proxy in
-                        ScrollView {
-                            materialStatus(scrollProxy: proxy)
-                            
-                            OnboardingActionButton(title: "Finish") {
-                    //            goNext()
-                            }
-                                .padding(.top, 20)
-                                .id("nextButton")
-                        }
+        ZStack {
+            Image("mainBGImage")
+                .resizable()
+                .ignoresSafeArea()
+
+            VStack(spacing: 0) {
+                PageIndicatorView(currentPage: currentPage.rawValue)
+                titleText
+                Spacer()
+
+                contentForCurrentPage
+                    .transition(contentTransition)
+                    .id(currentPage)
+
+                Spacer()
+
+                if currentPage != .materialStatus {
+                        nextButton
+                            .padding(.bottom, currentPage == .name ? 0 : 30)
                     }
-                }
             }
-        } else {
-            ZStack {
-                Image("mainBGImage")
-                    .resizable()
-                    .ignoresSafeArea()
-                
-                VStack(spacing: 0) {
-                    PageIndicatorView(currentPage: currentPage)
-                    titleText
-                    Spacer()
-                    
-    //                inputNameTextField
-    //                    .padding(.horizontal, 55)
-                    
-    //                chooseGender
-    //                    .padding(.horizontal, 33)
-                    
-    //                birthdayDate
-                    
-    //                inputJob
-    //                    .padding(.horizontal, 55)
-                    
-                }
-                .padding(.bottom, 30)
-                if showBirthdayPicker {
-                    birthdayPickerOverlay
-                }
+
+            if showBirthdayPicker {
+                birthdayPickerOverlay
             }
         }
-        
     }
-    
+
+    // MARK: - Title
+
     private var titleText: some View {
-        Text("What's your name?")
+        Text(currentPage.title)
             .font(.jaini(.regular, size: 40))
             .foregroundColor(.white)
             .shadowOutline(color: .violetCustom, radius: 0.1, offset: 0.6, steps: 1)
             .multilineTextAlignment(.center)
             .padding(.top, 10)
             .background(Color.clear)
+            .animation(.easeInOut(duration: 0.25), value: currentPage)
     }
-    
+
+    // MARK: - Content Switch
+
+    @ViewBuilder
+    private var contentForCurrentPage: some View {
+        switch currentPage {
+        case .name:
+            inputNameTextField
+                .padding(.horizontal, 55)
+
+        case .gender:
+            chooseGender
+                .padding(.horizontal, 33)
+
+        case .birthday:
+            birthdayDate
+
+        case .job:
+            inputJob
+                .padding(.horizontal, 55)
+
+        case .materialStatus:
+            ScrollViewReader { proxy in
+                ScrollView {
+                    materialStatus(scrollProxy: proxy)
+
+                    
+                    OnboardingActionButton(title: "Finish") {
+                        
+                    }
+                    .padding(.top, 20)
+                    .id("nextButton")
+                }
+            }
+        }
+    }
+
+    private var contentTransition: AnyTransition {
+        .asymmetric(
+            insertion: .move(edge: .trailing).combined(with: .opacity),
+            removal: .move(edge: .leading).combined(with: .opacity)
+        )
+    }
+
+    // MARK: - Buttons
+
     private var nextButton: some View {
         OnboardingActionButton(title: "NEXT") {
-//            goNext()
+            goNext()
+        }
+        .disabled(!isNextEnabled)
+        .opacity(isNextEnabled ? 1.0 : 0.55)
+    }
+
+    private var isNextEnabled: Bool {
+        switch currentPage {
+        case .name:
+            return !inputedName.isEmpty
+        case .gender:
+            return true
+        case .birthday:
+            return true
+        case .job:
+            return !inputedJob.isEmpty
+        case .materialStatus:
+            return selectedMaterialStatus != nil
+        }
+    }
+ 
+    private func goNext() {
+       
+        switch currentPage {
+        case .name:
+            session.updateName(inputedName)
+
+        case .gender:
+            session.updateGender(selectedGender)
+
+        case .birthday:
+            session.updateBirthday(selectedBirthday)
+
+        case .job:
+            session.updateJob(inputedJob)
+
+        case .materialStatus:
+            break
+        }
+
+        guard let next = Step(rawValue: currentPage.rawValue + 1) else { return }
+        withAnimation(.easeInOut(duration: 0.35)) {
+            currentPage = next
         }
     }
     
+    // MARK: - Name
+
     private var inputNameTextField: some View {
         TextField(
             text: $inputedName,
             prompt: Text("Name")
                 .font(.jaini(.regular, size: 40))
                 .foregroundColor(.white)
-                
         ) { }
         .font(.jaini(.regular, size: 40))
         .foregroundColor(.white)
@@ -128,7 +194,25 @@ struct IntroductionScreenView: View {
             filterNameInput(newValue)
         }
     }
+
+    private func filterNameInput(_ value: String) {
+        let lettersOnly = value.filter { $0.isLetter }
+        let limited = String(lettersOnly.prefix(15))
+        if limited != inputedName {
+            inputedName = limited
+        }
+    }
     
+    private func filterJobInput(_ value: String) {
+        let lettersOnly = value.filter { $0.isLetter }
+        let limited = String(lettersOnly.prefix(15))
+        if limited != inputedJob {
+            inputedJob = limited
+        }
+    }
+
+    // MARK: - Gender
+
     private var chooseGender: some View {
         HStack {
             selectableImageButton(
@@ -138,11 +222,11 @@ struct IntroductionScreenView: View {
                 normalImage: "btn3gray",
                 fontSize: 40
             ) {
-                    
+                selectedGender = .male
             }
-            
+
             Spacer()
-            
+
             selectableImageButton(
                 title: "Woman",
                 isSelected: .constant(selectedGender == .female),
@@ -150,11 +234,13 @@ struct IntroductionScreenView: View {
                 normalImage: "btn3gray",
                 fontSize: 40
             ) {
-                    
+                selectedGender = .female
             }
         }
     }
-    
+
+    // MARK: - Birthday
+
     private var birthdayDate: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 10)
@@ -191,7 +277,7 @@ struct IntroductionScreenView: View {
             }
         }
     }
-    
+
     private func dateItem(_ text: String) -> some View {
         Text(text)
             .font(.jaini(.regular, size: 25))
@@ -199,7 +285,13 @@ struct IntroductionScreenView: View {
             .frame(maxWidth: .infinity)
             .multilineTextAlignment(.center)
     }
-    
+
+    private var verticalSeparator: some View {
+        Rectangle()
+            .fill(Color.white)
+            .frame(width: 1, height: 36)
+    }
+
     private var birthdayPickerOverlay: some View {
         ZStack {
             Rectangle()
@@ -244,20 +336,21 @@ struct IntroductionScreenView: View {
             }
         }
     }
-    
-    private var verticalSeparator: some View {
-        Rectangle()
-            .fill(Color.white)
-            .frame(width: 1, height: 36)
+
+    private func closePicker() {
+        withAnimation(.easeInOut(duration: 0.25)) {
+            showBirthdayPicker = false
+        }
     }
-    
+
+    // MARK: - Job
+
     private var inputJob: some View {
         TextField(
             text: $inputedJob,
             prompt: Text("Your job")
                 .font(.jaini(.regular, size: 40))
                 .foregroundColor(.white)
-                
         ) { }
         .font(.jaini(.regular, size: 40))
         .foregroundColor(.white)
@@ -267,12 +360,14 @@ struct IntroductionScreenView: View {
         .multilineTextAlignment(.center)
         .submitLabel(.done)
         .keyboardType(.default)
-        .textContentType(.name)
-        .onChange(of: inputedName) { newValue in
-            filterNameInput(newValue)
+        .textContentType(.jobTitle)
+        .onChange(of: inputedJob) { newValue in
+            filterJobInput(newValue)
         }
     }
-    
+
+    // MARK: - Material Status
+
     private func materialStatus(scrollProxy: ScrollViewProxy) -> some View {
         VStack(spacing: 5) {
             ForEach(MaterialStatus.allCases, id: \.self) { status in
@@ -283,7 +378,6 @@ struct IntroductionScreenView: View {
                     normalImage: "btn2gray"
                 ) {
                     selectedMaterialStatus = status
-
                     withAnimation(.easeInOut(duration: 0.35)) {
                         scrollProxy.scrollTo("nextButton", anchor: .bottom)
                     }
@@ -293,64 +387,23 @@ struct IntroductionScreenView: View {
         .padding(.horizontal, 77)
         .padding(.top, 20)
     }
-    
-    // MARK: - Private helper methods
-    
-    private func filterNameInput(_ value: String) {
-        
-        let lettersOnly = value.filter { $0.isLetter }
-
-        let limited = String(lettersOnly.prefix(15))
-
-        if limited != inputedName {
-            inputedName = limited
-        }
-    }
-    
-    private func goNext() {
-        guard currentPage < totalPages - 1 else { return }
-        withAnimation(.easeInOut(duration: 0.35)) {
-            currentPage += 1
-        }
-    }
-    
-    private func closePicker() {
-        withAnimation(.easeInOut(duration: 0.25)) {
-            showBirthdayPicker = false
-        }
-    }
 }
 
-#Preview {
-    IntroductionScreenView()
-}
-
-// MARK: - Enums
-enum Gender {
-    case male
-    case female
-}
-
-enum MaterialStatus: Int, CaseIterable {
-    case free
-    case crush
-    case complicated
-    case relationship
-    case engaged
-    case married
-    case divorced
-    case widowed
+// MARK: - Steps
+enum Step: Int, CaseIterable {
+    case name = 0
+    case gender
+    case birthday
+    case job
+    case materialStatus
 
     var title: String {
         switch self {
-        case .free: return "Free"
-        case .crush: return "I have a crush"
-        case .complicated: return "it's Complicated"
-        case .relationship: return "In a relationship"
-        case .engaged: return "Engaged"
-        case .married: return "Married"
-        case .divorced: return "Divorced"
-        case .widowed: return "Widowed"
+        case .name: return "What's your name?"
+        case .gender: return "What is your gender?"
+        case .birthday: return "When is your birthday?"
+        case .job: return "What is your job?"
+        case .materialStatus: return "Material status"
         }
     }
 }

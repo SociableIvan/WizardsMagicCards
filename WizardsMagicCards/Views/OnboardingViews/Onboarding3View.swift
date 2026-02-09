@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct Onboarding3View: View {
+    
+    @Binding var selectedSuitImageName: String
 
     private let backs = ["cardSuit1", "cardSuit2", "cardSuit3"]
 
@@ -86,11 +88,29 @@ struct Onboarding3View: View {
             }
     }
 
+//    private func selectNext() {
+//        guard selectedIndex < backs.count - 1 else { return }
+//        withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
+//            selectedIndex += 1
+//        }
+//    }
+//
+//    private func selectPrev() {
+//        guard selectedIndex > 0 else { return }
+//        withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
+//            selectedIndex -= 1
+//        }
+//    }
+    private func syncBinding() {
+            selectedSuitImageName = backs[selectedIndex]
+        }
+
     private func selectNext() {
         guard selectedIndex < backs.count - 1 else { return }
         withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
             selectedIndex += 1
         }
+        syncBinding()
     }
 
     private func selectPrev() {
@@ -98,12 +118,13 @@ struct Onboarding3View: View {
         withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
             selectedIndex -= 1
         }
+        syncBinding()
     }
 }
 
-#Preview {
-    ZStack {
-        Color.black.ignoresSafeArea()
-        Onboarding3View()
-    }
-}
+//#Preview {
+//    ZStack {
+//        Color.black.ignoresSafeArea()
+//        Onboarding3View()
+//    }
+//}
