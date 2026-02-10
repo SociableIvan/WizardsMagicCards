@@ -338,9 +338,5 @@ struct TheoryScreenView: View {
 }
 
 #Preview {
-//    ZStack {
-//        Color.black
     TheoryScreenView() {}
-//    }
-    
 }

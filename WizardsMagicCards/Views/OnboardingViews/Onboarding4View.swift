@@ -11,7 +11,6 @@ struct Onboarding4View: View {
 
     @EnvironmentObject private var session: UserSession
     
-//    private let mainImage = "cardSuit2"
     private let fallbackImage = "cardSuit2"
     
     private var mainImage: String {

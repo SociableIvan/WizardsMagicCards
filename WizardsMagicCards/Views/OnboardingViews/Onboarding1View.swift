@@ -30,19 +30,19 @@ struct Onboarding1View: View {
                 }
                        
                 ForEach(Onboarding1Option.allCases, id: \.self) { option in
-                                    let isSelected = selected.contains(option)
+                    let isSelected = selected.contains(option)
 
-                                    selectableImageButton(
-                                        title: option.title,
-                                        isSelected: .constant(isSelected),
-                                        selectedImage: "btn2",
-                                        normalImage: "btn2gray",
-                                        fontSize: option.fontSize
-                                    ) {
-                                        toggle(option)
-                                    }
-                                }
-                            }
+                    selectableImageButton(
+                        title: option.title,
+                        isSelected: .constant(isSelected),
+                        selectedImage: "btn2",
+                        normalImage: "btn2gray",
+                        fontSize: option.fontSize
+                    ) {
+                        toggle(option)
+                    }
+                }
+            }
             .padding(.horizontal, 77)
             .padding(.bottom, 20)
         }

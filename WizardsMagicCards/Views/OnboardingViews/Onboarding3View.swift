@@ -47,14 +47,14 @@ struct Onboarding3View: View {
         let sideScale: CGFloat = 0.9
 
         return Image(imageName)
-                .resizable()
-                .scaledToFit()
-                .frame(height: centerHeight)
-                .scaleEffect(rel == 0 ? 1.0 : sideScale, anchor: .center)
-                .opacity(rel > 1 ? 0 : 1)
-                .offset(x: xOffset(for: rel), y: rel == 0 ? 0 : 18)
-                .zIndex(rel == 0 ? 10 : 1)
-                .animation(.spring(response: 0.35, dampingFraction: 0.85), value: selectedIndex)
+            .resizable()
+            .scaledToFit()
+            .frame(height: centerHeight)
+            .scaleEffect(rel == 0 ? 1.0 : sideScale, anchor: .center)
+            .opacity(rel > 1 ? 0 : 1)
+            .offset(x: xOffset(for: rel), y: rel == 0 ? 0 : 18)
+            .zIndex(rel == 0 ? 10 : 1)
+            .animation(.spring(response: 0.35, dampingFraction: 0.85), value: selectedIndex)
     }
 
     private func relativePosition(of index: Int) -> Int {
@@ -88,19 +88,6 @@ struct Onboarding3View: View {
             }
     }
 
-//    private func selectNext() {
-//        guard selectedIndex < backs.count - 1 else { return }
-//        withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
-//            selectedIndex += 1
-//        }
-//    }
-//
-//    private func selectPrev() {
-//        guard selectedIndex > 0 else { return }
-//        withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
-//            selectedIndex -= 1
-//        }
-//    }
     private func syncBinding() {
             selectedSuitImageName = backs[selectedIndex]
         }

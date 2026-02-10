@@ -9,8 +9,20 @@ import SwiftUI
 
 struct MainTabView: View {
     
+    @EnvironmentObject private var session: UserSession
+    @State private var showAvatarPicker = false
+    @State private var showCameraPicker = false
+    @State private var showNoCameraAlert = false
     @State private var selectedTab = 0
     private let tabBarHeight: CGFloat = 90
+    @AppStorage("soundEnabled") private var soundEnabled: Bool = false
+    @State private var activeOverlay: ActiveOverlay? = nil
+    
+    private enum ActiveOverlay {
+        case userPhotoMenu
+        case privacyPolicy
+        case terms
+    }
     
     
     var body: some View {
@@ -30,22 +42,74 @@ struct MainTabView: View {
                 .resizable()
                 .ignoresSafeArea()
             )
+
+            if let activeOverlay {
+                switch activeOverlay {
+                    case .userPhotoMenu:
+                    Color.black.opacity(0.35)
+                        .ignoresSafeArea()
+                        .onTapGesture {
+                            withAnimation(.easeInOut(duration: 0.25)) {
+                                self.activeOverlay = nil
+                            }
+                        }
+                        .transition(.opacity)
+                        .zIndex(50)
+
+                    UserPhotoBottomSheet(
+                        onClose: {
+                            withAnimation(.easeInOut(duration: 0.25)) {
+                                self.activeOverlay = nil
+                            }
+                        },
+                        onFirst: {
+                            withAnimation(.easeInOut(duration: 0.25)) { self.activeOverlay = nil }
+                            showAvatarPicker = true
+                        },
+                        onSecond: {
+                            withAnimation(.easeInOut(duration: 0.25)) { self.activeOverlay = nil }
+                            if UIImagePickerController.isSourceTypeAvailable(.camera) {
+                                showCameraPicker = true
+                            } else {
+                                showNoCameraAlert = true
+                            }
+                        }
+                    )
+                    .transition(.move(edge: .bottom))
+                    .zIndex(60)
+
+                    case .privacyPolicy:
+                        PrivacyPolicyViewScreen(onBack: { self.activeOverlay = nil })
+                        .transition(.opacity)
+                        .zIndex(80)
+
+                    case .terms:
+                        TermsOfUseView(onBack: { self.activeOverlay = nil })
+                            .transition(.opacity)
+                            .zIndex(80)
+                    }
+                }
         }
-//        .animation(.easeInOut(duration: 0.25), value: showUserProfile)
-//        .animation(.easeInOut(duration: 0.25), value: showPrivacyPolicy)
-//        .animation(.easeInOut(duration: 0.25), value: showTerms)
+        .contentShape(Rectangle())
+            .simultaneousGesture(
+                TapGesture().onEnded {
+                    AppSounds.playTapIfAllowed(soundEnabled)
+                }
+            )
+        .sheet(isPresented: $showAvatarPicker) {
+            AvatarPickerSheet { image in
+                session.updateAvatar(image)
+            }
+        }
+        .sheet(isPresented: $showCameraPicker) {
+            CameraPicker { image in
+                session.updateAvatar(image)
+            }
+        }
+        .alert("Camera is not available", isPresented: $showNoCameraAlert) {
+            Button("OK", role: .cancel) { }
+        }
     }
-    
-    init() {
-            let appearance = UINavigationBarAppearance()
-            appearance.configureWithTransparentBackground()
-
-            UINavigationBar.appearance().standardAppearance = appearance
-            UINavigationBar.appearance().scrollEdgeAppearance = appearance
-            UINavigationBar.appearance().compactAppearance = appearance
-
-            UINavigationController().view.backgroundColor = .clear
-        }
     
     @ViewBuilder
     private var contentView: some View {
@@ -56,12 +120,16 @@ struct MainTabView: View {
             FortuneTellingScreenView()
         case 2:
             SpreadLibraryScreenView()
-//        case 3:
-//            SettingsScreenView(
-//                onOpenProfile: { showUserProfile = true },
-//                onOpenPrivacyPolicy: { showPrivacyPolicy = true },
-//                onOpenTerms: { showTerms = true }
-//            )
+        case 3:
+            SettingsScreenView(
+                onOpenPrivacyPolicy: { activeOverlay = .privacyPolicy },
+                onOpenTerms: { activeOverlay = .terms },
+                onOpenPhotoMenu: {
+                    withAnimation(.easeInOut(duration: 0.25)) {
+                        activeOverlay = .userPhotoMenu
+                    }
+                }
+            )
         default:
             Color.clear
         }

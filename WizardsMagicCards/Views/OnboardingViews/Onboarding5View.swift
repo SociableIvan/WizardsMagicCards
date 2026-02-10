@@ -136,8 +136,3 @@ struct Onboarding5View: View {
     }
 }
 
-#Preview {
-//    ZStack {
-//        Onboarding5View()
-//    }
-}

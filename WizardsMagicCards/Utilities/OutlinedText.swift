@@ -8,12 +8,7 @@
 import SwiftUI
 
 extension View {
-    /// Робить обводку за рахунок тіні в усі сторони.
-    /// - Parameters:
-    ///   - color: колір обводки
-    ///   - radius: blur тіні (0 = дуже чітко)
-    ///   - offset: сила обводки (чим більше — тим товстіше)
-    ///   - steps: кількість “кіл” (1..3 зазвичай)
+
     func shadowOutline(
         color: Color,
         radius: CGFloat = 0,

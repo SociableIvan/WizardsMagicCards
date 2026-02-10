@@ -11,13 +11,32 @@ struct HomeScreenView: View {
     
     @EnvironmentObject private var session: UserSession
     
+    private enum Route {
+        case yesOrNo
+    }
+    
+    @State private var route: Route? = nil
+    
     var body: some View {
         ZStack {
-            VStack {
-                topBar
-                Spacer()
-            }
+            Image("mainBGImage")
+                .resizable()
+                .ignoresSafeArea()
             
+            mainContent
+                .opacity(route == nil ? 1 : 0)
+                .disabled(route != nil)
+
+            destinationView
+        }
+        .onAppear {
+            session.refreshDailyCardIfNeeded()
+            session.refreshDailyAdviceIfNeeded()
+        }
+    }
+
+    private var mainContent: some View {
+        ZStack {
             ScrollViewWithCustomScrollbar(
                 trackWidth: 9,
                 trackPaddingRight: 14,
@@ -33,13 +52,32 @@ struct HomeScreenView: View {
                 CardDetailInfoView(card: session.dailyCardType.card, dayAdvice: session.dailyAdviceText)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-        }
-        .onAppear {
-            session.refreshDailyCardIfNeeded()
-            session.refreshDailyAdviceIfNeeded()
+                
+            VStack {
+                topBar
+                Spacer()
+            }
         }
     }
-    
+
+    @ViewBuilder
+    private var destinationView: some View {
+        switch route {
+        case .yesOrNo:
+            YesOrNotScreenView {
+                withAnimation(.easeInOut(duration: 0.25)) {
+                    route = nil
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .zIndex(10)
+            .transition(.move(edge: .trailing))
+
+        case .none:
+            EmptyView()
+        }
+    }
+
     private var topBar: some View {
         ZStack {
             ZStack {
@@ -59,13 +97,14 @@ struct HomeScreenView: View {
                         steps: 1
                     )
             }
-           
-            
+
             HStack {
                 Spacer()
 
                 Button {
-                    
+                    withAnimation(.easeInOut(duration: 0.25)) {
+                        route = .yesOrNo
+                    }
                 } label: {
                     Image("yesNoImageBtn")
                         .resizable()
@@ -79,8 +118,3 @@ struct HomeScreenView: View {
     }
 }
 
-#Preview {
-//    HomeScreenView()
-    MainTabView()
-        .environmentObject(UserSession())
-}

@@ -76,7 +76,3 @@ struct MeaningCardDetailView: View {
         }
     }
 }
-
-//#Preview {
-    
-//}

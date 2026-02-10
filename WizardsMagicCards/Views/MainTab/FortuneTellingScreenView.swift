@@ -13,6 +13,9 @@ struct FortuneTellingScreenView: View {
     
     var body: some View {
         ZStack {
+            Image("mainBGImage")
+                .resizable()
+                .ignoresSafeArea()
             
             ScrollViewWithCustomScrollbar(
                 trackWidth: 9,
@@ -119,8 +122,6 @@ struct FortuneTellingScreenView: View {
             }
         }
     }
-    
-    
 }
 
 #Preview {

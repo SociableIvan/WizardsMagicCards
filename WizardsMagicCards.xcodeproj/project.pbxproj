@@ -271,6 +271,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = WizardsMagicCards/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Wizards Magic Cards";
+				INFOPLIST_KEY_NSCameraUsageDescription = "We need camera access to take a profile photo.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photos to choose an avatar.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -310,6 +312,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = WizardsMagicCards/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Wizards Magic Cards";
+				INFOPLIST_KEY_NSCameraUsageDescription = "We need camera access to take a profile photo.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "We need access to your photos to choose an avatar.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

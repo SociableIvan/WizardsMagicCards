@@ -9,82 +9,81 @@ import SwiftUI
 
 struct SpreadLibraryScreenView: View {
     
-    private enum Route {
-            case theory
-            case spreads(SpreadCategory)
-            case favorites
-        }
+    enum SpreadCategory {
+        case daily
+        case relationships
+        case work
+        case spiritual
 
-        enum SpreadCategory {
-            case daily
-            case relationships
-            case work
-            case spiritual
-
-            var title: String {
-                switch self {
-                case .daily: return "Daily"
-                case .relationships: return "Relationships"
-                case .work: return "Work"
-                case .spiritual: return "Spiritual"
-                }
+        var title: String {
+            switch self {
+            case .daily: return "Daily"
+            case .relationships: return "Relationships"
+            case .work: return "Work"
+            case .spiritual: return "Spiritual"
             }
         }
-
+    }
+    
+    private enum Route {
+        case theory
+        case spreads(SpreadCategory)
+        case favorites
+    }
     
     @State private var route: Route? = nil
     
     var body: some View {
+        ZStack {
+            Image("mainBGImage")
+                .resizable()
+                .ignoresSafeArea()
+
             ZStack {
-                Image("mainBGImage")
-                    .resizable()
-                    .ignoresSafeArea()
+                mainContent
+                    .opacity(route == nil ? 1 : 0)
+                    .disabled(route != nil)
 
-                ZStack {
-                    mainContent
-                        .opacity(route == nil ? 1 : 0)
-                        .disabled(route != nil)
-
-                    destinationView
-                }
+                destinationView
             }
         }
+    }
 
-        private var mainContent: some View {
-            ZStack {
-                ScrollViewWithCustomScrollbar(
-                    trackWidth: 9,
-                    trackPaddingRight: 14,
-                    trackCornerRadius: 15,
-                    trackColor: .white,
-                    thumbWidth: 14,
-                    thumbCornerRadius: 4,
-                    thumbColor: .customScrollViewThumb,
-                    thumbHeight: 34,
-                    topInset: 140,
-                    bottomInset: 270
-                ) {
-                    spreadsMenu
-                        .padding(.top, 110)
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+    private var mainContent: some View {
+        ZStack {
+            ScrollViewWithCustomScrollbar(
+                trackWidth: 9,
+                trackPaddingRight: 14,
+                trackCornerRadius: 15,
+                trackColor: .white,
+                thumbWidth: 14,
+                thumbCornerRadius: 4,
+                thumbColor: .customScrollViewThumb,
+                thumbHeight: 34,
+                topInset: 140,
+                bottomInset: 270
+            ) {
+                spreadsMenu
+                    .padding(.top, 110)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-                VStack {
-                    topBar
-                    Spacer()
-                }
+            VStack {
+                topBar
+                Spacer()
             }
         }
+    }
 
     @ViewBuilder
     private var destinationView: some View {
         switch route {
         case .favorites:
             FavoritesSpreadsView(
-                    onBack: { withAnimation(.easeInOut(duration: 0.25)) { route = nil } },
-                    allSpreads: allSpreads
-                )
-                .transition(.move(edge: .trailing))
+                onBack: { withAnimation(.easeInOut(duration: 0.25)) { route = nil } },
+                allSpreads: allSpreads
+            )
+            .transition(.move(edge: .trailing))
             
         case .theory:
             TheoryScreenView {
@@ -103,9 +102,6 @@ struct SpreadLibraryScreenView: View {
         }
     }
 
-    
-    
-    
     private var spreadsMenu: some View {
         VStack(spacing: 6) {
             Button {

@@ -7,9 +7,9 @@
 import SwiftUI
 
 private struct BirthdayPickerSheet: View {
-    @Binding var selectedDate: Date
+    
     let maxDate: Date
-
+    @Binding var selectedDate: Date
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {

@@ -11,12 +11,8 @@ import SwiftUI
 struct SelectableImageButtonStyle: ButtonStyle {
 
     let isSelected: Bool
-
     var selectedImageName: String
     var normalImageName: String
-
-//    var width: CGFloat = 157
-//    var height: CGFloat = 69
 
     func makeBody(configuration: Configuration) -> some View {
         ZStack {

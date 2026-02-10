@@ -112,9 +112,6 @@ struct OnboardingScreenView: View {
         }
     }
     
-    
-   
-    
     private var pageTransition: AnyTransition {
         return .asymmetric(
             insertion: .move(edge: .trailing).combined(with: .opacity),

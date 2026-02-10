@@ -11,12 +11,19 @@ import SwiftUI
 struct WizardsMagicCardsApp: App {
     
     @StateObject private var session = UserSession()
+    @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
     
     var body: some Scene {
         WindowGroup {
-//            OnboardingScreenView()
-            MainTabView()
-                .environmentObject(session)
+            Group {
+                if hasSeenOnboarding {
+                    MainTabView()
+                        .environmentObject(session)
+                } else {
+                    OnboardingScreenView()
+                        .environmentObject(session)
+                }
+            }
         }
     }
 }

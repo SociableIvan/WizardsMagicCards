@@ -94,7 +94,3 @@ struct ShowSpredsView: View {
         }
     }
 }
-
-//#Preview {
-//    ShowSpredsView()
-//}

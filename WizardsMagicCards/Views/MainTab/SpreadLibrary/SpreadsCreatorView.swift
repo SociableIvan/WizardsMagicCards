@@ -4,6 +4,7 @@
 //
 //  Created by Ivan Solohub on 09.02.2026.
 //
+
 import SwiftUI
 
 struct SpreadsCreatorView: View {
@@ -16,172 +17,83 @@ struct SpreadsCreatorView: View {
     private var spreadID: String { "\(layout.id)|\(title)" }
     private var isFavorite: Bool { session.isFavorite(spreadID: spreadID) }
     
-//    var body: some View {
-//        ZStack {
-//            spreadItemBackGound
-//
-//            VStack(spacing: 12) {
-//                header
-//                layoutView
-//            }
-//            .padding(.horizontal, 7)
-//            .padding(.top, 10)
-//            .padding(.bottom, 20)
-//        }
-//        .frame(width: 163, alignment: .top)
-//        .fixedSize(horizontal: false, vertical: true)
-//    }
-//    
-//    @ViewBuilder
-//        private var layoutView: some View {
-//            switch layout {
-//            case .crossed:
-//                crossedSpreadsView
-//            case .balanced:
-//                balancedSpreadsView
-//            case .linear:
-//                linearSpreadsView
-//            case .fiveCardCrosseds:
-//                fiveCardCrossedsSpreadsView
-//            case .sevenCardSpreads:
-//                sevenCardSpreadsView
-//            case .nineCardSpreads:
-//                nineCardSpreadsView
-//            case .dreamMessages:
-//                dreamMessagesSpreadsView
-//            case .dreamMirror:
-//                dreamMirrorSpreadsView
-//            case .newYear:
-//                newYearSpreadsView
-//            }
-//        }
-//    
-//    private var header: some View {
-//        HStack {
-//            Text(title)
-//                .font(.jaini(.regular, size: 18))
-//                .foregroundColor(.white)
-//
-//            Spacer()
-//            
-//            Button { } label: {
-////                Image("hurtIconPurple")
-//                Image("hurtGrayIcon")
-//                    .resizable()
-//                    .scaledToFit()
-//                    .frame(height: 15)
-//            }
-//        }
-//    }
-//    
-//    private var choosIcon: some View {
-//        Button {
-//            
-//        } label: {
-//            Image("hurtIconPurple")
-//                .resizable()
-//                .scaledToFit()
-//                .frame(width: 18)
-//        }
-//    }
-//    
-//    private var spreadItemBackGound: some View {
-//        RoundedRectangle(cornerRadius: 10)
-//            .fill(.ultraThinMaterial).opacity(0.8)
-////            .fill(.ultraThinMaterial).opacity(0.5)
-//            .overlay(
-//                RoundedRectangle(cornerRadius: 10)
-////                    .fill(Color.cardInfoBackground.opacity(0.75))
-//                    .fill(Color.black.opacity(0.5))
-//            )
-//            .overlay(
-//                RoundedRectangle(cornerRadius: 10)
-//                    .stroke(
-//                        Color(.lightGray),
-//                        lineWidth: 2
-//                    )
-//            )
-//    }
-    
-    
+    private var cardBackName: String {
+        let saved = session.user?.cardSuitStyle ?? ""
+        return saved.isEmpty ? "cardSuit1" : saved
+    }
     
     var body: some View {
-            ZStack {
-                spreadItemBackGound(isFavorite: isFavorite)
+        ZStack {
+            spreadItemBackGound(isFavorite: isFavorite)
 
-                VStack(spacing: 12) {
-                    header(isFavorite: isFavorite)
-                    layoutView
-                }
-                .padding(.horizontal, 7)
-                .padding(.top, 10)
-                .padding(.bottom, 20)
+            VStack(spacing: 12) {
+                header(isFavorite: isFavorite)
+                layoutView
             }
-            .frame(width: 163, alignment: .top)
-            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, 7)
+            .padding(.top, 10)
+            .padding(.bottom, 20)
         }
+        .frame(width: 163, alignment: .top)
+        .fixedSize(horizontal: false, vertical: true)
+    }
 
-        private func header(isFavorite: Bool) -> some View {
-            HStack {
-                Text(title)
-                    .font(.jaini(.regular, size: 18))
-                    .foregroundColor(.white)
+    private func header(isFavorite: Bool) -> some View {
+        HStack {
+            Text(title)
+                .font(.jaini(.regular, size: 18))
+                .foregroundColor(.white)
 
-                Spacer()
+            Spacer()
 
-                Button {
-                    session.toggleFavorite(spreadID: spreadID)
-                } label: {
-                    Image(isFavorite ? "hurtIconPurple" : "hurtGrayIcon")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(height: 15)
-                }
-                .buttonStyle(.plain)
+            Button {
+                session.toggleFavorite(spreadID: spreadID)
+            } label: {
+                Image(isFavorite ? "hurtIconPurple" : "hurtGrayIcon")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(height: 15)
             }
+            .buttonStyle(.plain)
         }
+    }
 
-        private func spreadItemBackGound(isFavorite: Bool) -> some View {
-            RoundedRectangle(cornerRadius: 10)
-                .fill(.ultraThinMaterial)
-                .opacity(isFavorite ? 0.5 : 0.8)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 10)
-                        .fill(isFavorite ? Color.cardInfoBackground.opacity(0.75)
-                                         : Color.black.opacity(0.5))
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 10)
-                        .stroke(isFavorite ? Color.violetCustom : Color(.lightGray),
-                                lineWidth: 2)
-                )
-        }
+    private func spreadItemBackGound(isFavorite: Bool) -> some View {
+        RoundedRectangle(cornerRadius: 10)
+            .fill(.ultraThinMaterial)
+            .opacity(isFavorite ? 0.5 : 0.8)
+            .overlay(
+                RoundedRectangle(cornerRadius: 10)
+                    .fill(isFavorite ? Color.cardInfoBackground.opacity(0.75) : Color.black.opacity(0.5))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 10)
+                    .stroke(isFavorite ? Color.violetCustom : Color(.lightGray),
+                            lineWidth: 2)
+            )
+    }
 
-        @ViewBuilder
-        private var layoutView: some View {
-            switch layout {
-            case .crossed: crossedSpreadsView
-            case .balanced: balancedSpreadsView
-            case .linear: linearSpreadsView
-            case .fiveCardCrosseds: fiveCardCrossedsSpreadsView
-            case .sevenCardSpreads: sevenCardSpreadsView
-            case .nineCardSpreads: nineCardSpreadsView
-            case .dreamMessages: dreamMessagesSpreadsView
-            case .dreamMirror: dreamMirrorSpreadsView
-            case .newYear: newYearSpreadsView
-            }
+    @ViewBuilder
+    private var layoutView: some View {
+        switch layout {
+        case .crossed: crossedSpreadsView
+        case .balanced: balancedSpreadsView
+        case .linear: linearSpreadsView
+        case .fiveCardCrosseds: fiveCardCrossedsSpreadsView
+        case .sevenCardSpreads: sevenCardSpreadsView
+        case .nineCardSpreads: nineCardSpreadsView
+        case .dreamMessages: dreamMessagesSpreadsView
+        case .dreamMirror: dreamMirrorSpreadsView
+        case .newYear: newYearSpreadsView
         }
+    }
     
-    
-    
-    
-    
-    
+    // MARK: - spreads
     private var dreamMessagesSpreadsView: some View {
         VStack {
             HStack(spacing: -15) {
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -197,7 +109,7 @@ struct SpreadsCreatorView: View {
                 }
                 
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -212,7 +124,7 @@ struct SpreadsCreatorView: View {
                 }
                 
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -227,7 +139,7 @@ struct SpreadsCreatorView: View {
                 }
                 
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -245,7 +157,7 @@ struct SpreadsCreatorView: View {
             
             
             ZStack {
-                Image("cardSuit1")
+                Image(cardBackName)
                     .resizable()
                     .scaledToFit()
                     .frame(width: 30)
@@ -269,12 +181,12 @@ struct SpreadsCreatorView: View {
                     .scaledToFit()
                     .frame(width: 11)
                 
-                Image("cardSuit1")
+                Image(cardBackName)
                     .resizable()
                     .scaledToFit()
                     .frame(width: 30)
                 
-                Image("cardSuit1")
+                Image(cardBackName)
                     .resizable()
                     .scaledToFit()
                     .frame(width: 30)
@@ -291,12 +203,12 @@ struct SpreadsCreatorView: View {
                     .scaledToFit()
                     .frame(width: 11)
                 
-                Image("cardSuit1")
+                Image(cardBackName)
                     .resizable()
                     .scaledToFit()
                     .frame(width: 30)
                 
-                Image("cardSuit1")
+                Image(cardBackName)
                     .resizable()
                     .scaledToFit()
                     .frame(width: 30)
@@ -313,18 +225,18 @@ struct SpreadsCreatorView: View {
                     .scaledToFit()
                     .frame(width: 11)
                 
-                Image("cardSuit1")
+                Image(cardBackName)
                     .resizable()
                     .scaledToFit()
                     .frame(width: 30)
                 
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
                     
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -352,7 +264,7 @@ struct SpreadsCreatorView: View {
         VStack {
             HStack {
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -364,7 +276,7 @@ struct SpreadsCreatorView: View {
                 }
                 
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -376,7 +288,7 @@ struct SpreadsCreatorView: View {
                 }
                 
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -390,7 +302,7 @@ struct SpreadsCreatorView: View {
             
             
             ZStack {
-                Image("cardSuit1")
+                Image(cardBackName)
                     .resizable()
                     .scaledToFit()
                     .frame(width: 30)
@@ -404,7 +316,7 @@ struct SpreadsCreatorView: View {
             
             HStack(spacing: 20) {
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -416,12 +328,12 @@ struct SpreadsCreatorView: View {
                 }
                 
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
                     
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -434,7 +346,7 @@ struct SpreadsCreatorView: View {
                 }
                 
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -458,7 +370,7 @@ struct SpreadsCreatorView: View {
     private var fiveCardCrossedsSpreadsView: some View {
         VStack {
             ZStack {
-                Image("cardSuit1")
+                Image(cardBackName)
                     .resizable()
                     .scaledToFit()
                     .frame(width: 30)
@@ -471,7 +383,7 @@ struct SpreadsCreatorView: View {
             
             HStack {
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -483,7 +395,7 @@ struct SpreadsCreatorView: View {
                 }
                 
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -495,7 +407,7 @@ struct SpreadsCreatorView: View {
                 }
                 
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -508,7 +420,7 @@ struct SpreadsCreatorView: View {
             }
             
             ZStack {
-                Image("cardSuit1")
+                Image(cardBackName)
                     .resizable()
                     .scaledToFit()
                     .frame(width: 30)
@@ -530,14 +442,14 @@ struct SpreadsCreatorView: View {
                         .scaledToFit()
                         .frame(width: 11)
                     
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
                 }
                 
                 VStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -551,7 +463,7 @@ struct SpreadsCreatorView: View {
             
             VStack {
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -563,7 +475,7 @@ struct SpreadsCreatorView: View {
                 }
                 
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -575,7 +487,7 @@ struct SpreadsCreatorView: View {
                 }
                 
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -594,14 +506,14 @@ struct SpreadsCreatorView: View {
                         .scaledToFit()
                         .frame(width: 11)
                     
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
                 }
                 
                 VStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -619,7 +531,7 @@ struct SpreadsCreatorView: View {
         VStack {
             HStack(spacing: 20) {
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -632,7 +544,7 @@ struct SpreadsCreatorView: View {
                 }
                 
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -644,7 +556,7 @@ struct SpreadsCreatorView: View {
                 }
                 
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -660,7 +572,7 @@ struct SpreadsCreatorView: View {
             
             HStack {
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -672,7 +584,7 @@ struct SpreadsCreatorView: View {
                 }
                 
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -684,7 +596,7 @@ struct SpreadsCreatorView: View {
                 }
                 
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -699,7 +611,7 @@ struct SpreadsCreatorView: View {
             
             HStack(spacing: 20) {
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -712,7 +624,7 @@ struct SpreadsCreatorView: View {
                 }
                 
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -724,7 +636,7 @@ struct SpreadsCreatorView: View {
                 }
                 
                 ZStack {
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
@@ -758,20 +670,20 @@ struct SpreadsCreatorView: View {
                         .frame(width: 11)
                         .padding(.trailing, 75)
                     
-                    Image("cardSuit1")
+                    Image(cardBackName)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 30)
                         .rotationEffect(.degrees(90))
                 }
                 
-                Image("cardSuit1")
+                Image(cardBackName)
                     .resizable()
                     .scaledToFit()
                     .frame(width: 30)
             }
             
-            Image("cardSuit1")
+            Image(cardBackName)
                 .resizable()
                 .scaledToFit()
                 .frame(width: 30)
@@ -794,7 +706,7 @@ struct SpreadsCreatorView: View {
                     .scaledToFit()
                     .frame(width: 11)
                 
-                Image("cardSuit1")
+                Image(cardBackName)
                     .resizable()
                     .scaledToFit()
                     .frame(width: 30)
@@ -805,7 +717,7 @@ struct SpreadsCreatorView: View {
                 HStack(spacing: 20) {
                     VStack {
                         Spacer()
-                        Image("cardSuit1")
+                        Image(cardBackName)
                             .resizable()
                             .scaledToFit()
                             .frame(width: 30)
@@ -836,7 +748,7 @@ struct SpreadsCreatorView: View {
                     
                     VStack {
                         Spacer()
-                        Image("cardSuit1")
+                        Image(cardBackName)
                             .resizable()
                             .scaledToFit()
                             .frame(width: 30)
@@ -852,7 +764,7 @@ struct SpreadsCreatorView: View {
         HStack {
             
             VStack {
-                Image("cardSuit1")
+                Image(cardBackName)
                     .resizable()
                     .scaledToFit()
                     .frame(width: 41)
@@ -864,7 +776,7 @@ struct SpreadsCreatorView: View {
             }
             
             VStack {
-                Image("cardSuit1")
+                Image(cardBackName)
                     .resizable()
                     .scaledToFit()
                     .frame(width: 41)
@@ -876,7 +788,7 @@ struct SpreadsCreatorView: View {
             }
             
             VStack {
-                Image("cardSuit1")
+                Image(cardBackName)
                     .resizable()
                     .scaledToFit()
                     .frame(width: 41)

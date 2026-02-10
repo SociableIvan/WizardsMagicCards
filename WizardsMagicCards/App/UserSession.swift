@@ -7,6 +7,7 @@
 
 import Foundation
 import Combine
+import SwiftUI
 
 final class UserSession: ObservableObject {
 
@@ -18,10 +19,17 @@ final class UserSession: ObservableObject {
         didSet { saveFavoritesToUserDefaults() }
     }
     
+    @Published private(set) var avatarImageData: Data? = nil {
+        didSet { saveAvatarToUserDefaults() }
+    }
+    
     @Published private(set) var dailyCardType: TarotCardType = .magician
     @Published private(set) var dailyAdviceText: String = ""
 
-
+    var avatarUIImage: UIImage? {
+        guard let avatarImageData else { return nil }
+        return UIImage(data: avatarImageData)
+    }
 
     private let storageKey = "wizards_magic_cards.user"
     private let dailyCardTypeKey = "wizards_magic_cards.daily_card.type"
@@ -29,36 +37,54 @@ final class UserSession: ObservableObject {
     private let dailyAdviceTextKey = "wizards_magic_cards.daily_advice.text"
     private let dailyAdviceDateKey = "wizards_magic_cards.daily_advice.date"
     private let favoritesKey = "wizards_magic_cards.favorites.spreads"
+    private let avatarKey = "wizards_magic_cards.avatar.imageData"
 
     init() {
         user = loadFromUserDefaults()
         loadFavoritesFromUserDefaults()
+        loadAvatarFromUserDefaults()
         refreshDailyCardIfNeeded()
         refreshDailyAdviceIfNeeded()
     }
     
-    func isFavorite(spreadID: String) -> Bool {
-            favoriteSpreadIDs.contains(spreadID)
-        }
+    func updateAvatar(_ image: UIImage) {
+        avatarImageData = image.pngData()
+    }
 
-        func toggleFavorite(spreadID: String) {
-            if favoriteSpreadIDs.contains(spreadID) {
-                favoriteSpreadIDs.remove(spreadID)
-            } else {
-                favoriteSpreadIDs.insert(spreadID)
-            }
-        }
+    func removeAvatar() {
+        avatarImageData = nil
+        UserDefaults.standard.removeObject(forKey: avatarKey)
+    }
 
-        private func saveFavoritesToUserDefaults() {
-            UserDefaults.standard.set(Array(favoriteSpreadIDs), forKey: favoritesKey)
-        }
+    private func saveAvatarToUserDefaults() {
+        UserDefaults.standard.set(avatarImageData, forKey: avatarKey)
+    }
 
-        private func loadFavoritesFromUserDefaults() {
-            let arr = UserDefaults.standard.stringArray(forKey: favoritesKey) ?? []
-            favoriteSpreadIDs = Set(arr)
-        }
-
+    private func loadAvatarFromUserDefaults() {
+        avatarImageData = UserDefaults.standard.data(forKey: avatarKey)
+    }
     
+    func isFavorite(spreadID: String) -> Bool {
+        favoriteSpreadIDs.contains(spreadID)
+    }
+
+    func toggleFavorite(spreadID: String) {
+        if favoriteSpreadIDs.contains(spreadID) {
+            favoriteSpreadIDs.remove(spreadID)
+        } else {
+            favoriteSpreadIDs.insert(spreadID)
+        }
+    }
+
+    private func saveFavoritesToUserDefaults() {
+        UserDefaults.standard.set(Array(favoriteSpreadIDs), forKey: favoritesKey)
+    }
+
+    private func loadFavoritesFromUserDefaults() {
+        let arr = UserDefaults.standard.stringArray(forKey: favoritesKey) ?? []
+        favoriteSpreadIDs = Set(arr)
+    }
+
     func refreshDailyAdviceIfNeeded(now: Date = .now) {
         let calendar = Calendar.current
         let todayStart = calendar.startOfDay(for: now)
