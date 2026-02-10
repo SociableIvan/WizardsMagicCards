@@ -19,6 +19,9 @@ struct WizardsMagicCardsApp: App {
                 if hasSeenOnboarding {
                     MainTabView()
                         .environmentObject(session)
+                        .onAppear {
+                            session.updateScreenMetricsIfNeeded()
+                        }
                 } else {
                     OnboardingScreenView()
                         .environmentObject(session)

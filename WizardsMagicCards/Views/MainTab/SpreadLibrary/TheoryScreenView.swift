@@ -9,6 +9,8 @@ import SwiftUI
 
 struct TheoryScreenView: View {
     
+    @EnvironmentObject private var session: UserSession
+    
     @State private var selectedTrainingCategory: TrainingCategory? = nil
     @State private var isTrainingDetailActive: Bool = false
     @State private var selectedCard: TarotCard? = nil
@@ -18,8 +20,8 @@ struct TheoryScreenView: View {
     
     private let cards: [TarotCard] = TarotCardType.allCases.map(\.card)
     private var gridRows: [GridItem] {
-        [GridItem(.fixed(141), spacing: 20),
-         GridItem(.fixed(141), spacing: 20)]
+        [GridItem(.fixed(session.isSmallScreen ? 103 : 145), spacing: session.isSmallScreen ? 5 : 20),
+         GridItem(.fixed(session.isSmallScreen ? 103 : 145), spacing: session.isSmallScreen ? 5 : 20)]
     }
     
     var body: some View {
@@ -30,7 +32,7 @@ struct TheoryScreenView: View {
                     .padding(.top, 10)
 
                 training
-                    .padding(.top, 20)
+                    .padding(.top, session.isSmallScreen ? 5 : 20)
 
                 NavigationLink(
                     destination: destinationView,

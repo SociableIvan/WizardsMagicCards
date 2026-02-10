@@ -23,6 +23,15 @@ struct SpreadLibraryScreenView: View {
             case .spiritual: return "Spiritual"
             }
         }
+        
+        var titleFontSize: CGFloat {
+            switch self {
+            case .relationships:
+                return 31
+            default:
+                return 40
+            }
+        }
     }
     
     private enum Route {
@@ -239,10 +248,7 @@ struct SpreadLibraryScreenView: View {
                     .frame(width: 110)
             }
             .padding(.horizontal, 10)
-            
-            
         }
-        
     }
     
     

@@ -25,6 +25,8 @@ final class UserSession: ObservableObject {
     
     @Published private(set) var dailyCardType: TarotCardType = .magician
     @Published private(set) var dailyAdviceText: String = ""
+    
+    @Published private(set) var isSmallScreen: Bool = false
 
     var avatarUIImage: UIImage? {
         guard let avatarImageData else { return nil }
@@ -45,6 +47,14 @@ final class UserSession: ObservableObject {
         loadAvatarFromUserDefaults()
         refreshDailyCardIfNeeded()
         refreshDailyAdviceIfNeeded()
+    }
+    
+    func updateScreenMetricsIfNeeded() {
+        let size = UIScreen.main.bounds.size
+        let minSide = min(size.width, size.height)
+        let maxSide = max(size.width, size.height)
+
+        isSmallScreen = (minSide <= 375 && maxSide <= 667)
     }
     
     func updateAvatar(_ image: UIImage) {

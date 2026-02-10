@@ -9,6 +9,8 @@ import SwiftUI
 
 struct ShowSpredsView: View {
     
+    @EnvironmentObject private var session: UserSession
+    
     let category: SpreadLibraryScreenView.SpreadCategory
     var onBack: (() -> Void)? = nil
     
@@ -18,12 +20,22 @@ struct ShowSpredsView: View {
                 .resizable()
                 .ignoresSafeArea()
             
-            VStack {
-                topBar
-                Spacer()
-                contentView
-                Spacer()
+            if session.isSmallScreen {
+                VStack {
+                    topBar
+                    ScrollView(showsIndicators: false) {
+                        contentView
+                    }
+                }
+            } else {
+                VStack {
+                    topBar
+                    Spacer()
+                    contentView
+                    Spacer()
+                }
             }
+            
         }
     }
     
@@ -75,7 +87,7 @@ struct ShowSpredsView: View {
                 Text(category.title)
                     .textCase(.uppercase)
                     .multilineTextAlignment(.center)
-                    .font(.jaini(.regular, size: 40))
+                    .font(.jaini(.regular, size: category.titleFontSize))
                     .foregroundColor(.white)
                     .offset(y: -4)
                     .shadowOutline(

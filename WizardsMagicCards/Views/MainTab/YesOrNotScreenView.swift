@@ -9,9 +9,10 @@ import SwiftUI
 
 struct YesOrNotScreenView: View {
     
+    @EnvironmentObject private var session: UserSession
+    
     var onBack: (() -> Void)? = nil
 
-    
     @State private var inputedQuestion: String = ""
     @State private var wheelAngle: Double = 0
     @State private var isSpinning = false
@@ -21,6 +22,7 @@ struct YesOrNotScreenView: View {
     
     private let wheelLabels: [String] = ["YES","NO","YES","NO","YES", "NO", "YES","NO"]
     private let segmentsCount = 8
+    
     
     var body: some View {
         ZStack {
@@ -78,27 +80,26 @@ struct YesOrNotScreenView: View {
             Image("weel3")
                 .resizable()
                 .scaledToFit()
-                .frame(width: 355)
-                .offset(y: -6)
+                .frame(width: session.isSmallScreen ? 280 : 355)
+                .offset(y: session.isSmallScreen ? -5 : -6)
                 
             Image("weel2")
                 .resizable()
-                .scaledToFit()
-                .frame(width: 376)
-                .overlay(wheelTexts(radius: 105, textRotationFix: true))
+                .scaledToFill()
+                .frame(width: session.isSmallScreen ? 305 : 376)
+                .overlay(wheelTexts(radius: session.isSmallScreen ? 85 : 105, textRotationFix: true))
                 .rotationEffect(.degrees(wheelAngle))
             
             Image("weel1")
                 .resizable()
                 .scaledToFit()
-                .frame(width: 90)
+                .frame(width: session.isSmallScreen ? 80 : 90)
             
             Image("weel4")
                 .resizable()
                 .scaledToFit()
-                .frame(width: 60)
-                .offset(y: -155)
-                
+                .frame(width: session.isSmallScreen ? 40 : 60)
+                .offset(y: session.isSmallScreen ? -130 : -155)
         }
     }
     

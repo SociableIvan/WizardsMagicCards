@@ -10,6 +10,8 @@ struct TheoryCardCellView: View {
 
     let card: TarotCard
 
+    @EnvironmentObject private var session: UserSession
+    
     var body: some View {
         ZStack {
             background
@@ -35,7 +37,8 @@ struct TheoryCardCellView: View {
                         lineWidth: 2
                     )
             )
-            .frame(width: 260, height: 141)
+//            .frame(width: 260, height: 141)
+            .frame(width: session.isSmallScreen ? 220 : 260, height: session.isSmallScreen ? 100 : 141)
     }
     
     private var cellContentView: some View {
@@ -49,7 +52,7 @@ struct TheoryCardCellView: View {
             Spacer()
             
             Text(card.cardName)
-                .font(.jaini(.regular, size: 25))
+                .font(.jaini(.regular, size: session.isSmallScreen ? 20 : 25))
                 .foregroundColor(.white)
             
             Spacer()
