@@ -10,7 +10,6 @@ import SwiftUI
 struct CardDetailInfoView: View {
 
     let card: TarotCard
-    let dayAdvice: String
 
     var body: some View {
         VStack(spacing: 0) {
@@ -64,14 +63,14 @@ struct CardDetailInfoView: View {
                             )
                     )
                 
-                Text(dayAdvice)
+                Text(card.infoText)
                     .padding(.horizontal, 20)
                     .multilineTextAlignment(.center)
                     .font(.abel(.regular, size: 15))
                     .foregroundColor(.white)
                 
             }
-            .frame(height: 230)
+            .frame(height: 130)
             .padding(.horizontal, 46)
             .padding(.bottom, 30)
         }
@@ -83,5 +82,5 @@ struct CardDetailInfoView: View {
         cardImage: "cardDeath",
         cardName: "Death",
         infoText: ""
-    ), dayAdvice: "Day advice")
+    ))
 }

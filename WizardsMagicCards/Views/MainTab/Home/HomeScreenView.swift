@@ -31,7 +31,6 @@ struct HomeScreenView: View {
         }
         .onAppear {
             session.refreshDailyCardIfNeeded()
-            session.refreshDailyAdviceIfNeeded()
         }
     }
 
@@ -49,7 +48,7 @@ struct HomeScreenView: View {
                 topInset: 140,
                 bottomInset: 270
             ) {
-                CardDetailInfoView(card: session.dailyCardType.card, dayAdvice: session.dailyAdviceText)
+                CardDetailInfoView(card: session.dailyCardType.card)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
                 

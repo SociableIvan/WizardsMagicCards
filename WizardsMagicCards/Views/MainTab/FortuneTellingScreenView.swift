@@ -115,11 +115,6 @@ struct FortuneTellingScreenView: View {
                 offset: 0.5,
                 steps: 1
             )
-
-            HStack {
-                BackButtonView { }
-                Spacer()
-            }
         }
     }
 }

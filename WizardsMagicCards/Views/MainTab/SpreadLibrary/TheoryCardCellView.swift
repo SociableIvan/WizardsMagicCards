@@ -37,7 +37,6 @@ struct TheoryCardCellView: View {
                         lineWidth: 2
                     )
             )
-//            .frame(width: 260, height: 141)
             .frame(width: session.isSmallScreen ? 220 : 260, height: session.isSmallScreen ? 100 : 141)
     }
     

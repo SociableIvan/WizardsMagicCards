@@ -23,7 +23,7 @@ struct Onboarding4View: View {
     var body: some View {
         VStack(spacing: 15) {
 
-            Text("Click on the map to see it’s meaning.")
+            Text("Click on the card to see it’s meaning.")
                 .font(.jaini(.regular, size: 40))
                 .foregroundColor(.white)
                 .shadowOutline(color: .violetCustom, radius: 0.1, offset: 0.6, steps: 1)

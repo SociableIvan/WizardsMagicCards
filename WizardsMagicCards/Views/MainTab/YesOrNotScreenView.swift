@@ -35,10 +35,10 @@ struct YesOrNotScreenView: View {
                 inputQuestion
                     .padding(.horizontal, 45)
                 
-                Spacer()
+                Spacer(minLength: 10)
                 
                 weel
-                    .padding()
+                    .padding(.horizontal, 20)
                 
                 Spacer()
                 
@@ -77,29 +77,32 @@ struct YesOrNotScreenView: View {
     
     private var weel: some View {
         ZStack {
-            Image("weel3")
-                .resizable()
-                .scaledToFit()
-                .frame(width: session.isSmallScreen ? 280 : 355)
-                .offset(y: session.isSmallScreen ? -5 : -6)
+            ZStack {
+                Image("weelDrum")
+                    .resizable()
+                    .scaledToFit()
+                    .scaleEffect(1.2, anchor: .center)
+                    .overlay(wheelTexts(radius: session.isSmallScreen ? 85 : 105, textRotationFix: true))
+                    .rotationEffect(.degrees(wheelAngle))
                 
-            Image("weel2")
-                .resizable()
-                .scaledToFill()
-                .frame(width: session.isSmallScreen ? 305 : 376)
-                .overlay(wheelTexts(radius: session.isSmallScreen ? 85 : 105, textRotationFix: true))
-                .rotationEffect(.degrees(wheelAngle))
+                Image("weelCenter")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: session.isSmallScreen ? 65 : 80)
+            }
             
-            Image("weel1")
-                .resizable()
-                .scaledToFit()
-                .frame(width: session.isSmallScreen ? 80 : 90)
-            
-            Image("weel4")
-                .resizable()
-                .scaledToFit()
-                .frame(width: session.isSmallScreen ? 40 : 60)
-                .offset(y: session.isSmallScreen ? -130 : -155)
+            ZStack(alignment: .top) {
+                Image("weelFrame")
+                    .resizable()
+                    .scaledToFit()
+                    .offset(y: -7)
+                
+                Image("weelPick")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: session.isSmallScreen ? 40 : 60)
+                    .padding(.top, -10)
+            }
         }
     }
     
@@ -261,6 +264,7 @@ struct YesOrNotScreenView: View {
 
 #Preview {
     YesOrNotScreenView()
+        .environmentObject(UserSession())
 }
 
 

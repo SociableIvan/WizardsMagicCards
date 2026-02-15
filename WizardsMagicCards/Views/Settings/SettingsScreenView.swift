@@ -11,7 +11,7 @@ struct SettingsScreenView: View {
     
     @EnvironmentObject private var session: UserSession
     @AppStorage("soundEnabled") private var soundEnabled: Bool = false
-    @State private var notificationsEnabled: Bool = true
+    @AppStorage("notificationsEnabled") private var notificationsEnabled: Bool = true
     
     let onOpenPrivacyPolicy: () -> Void
     let onOpenTerms: () -> Void
@@ -58,15 +58,6 @@ struct SettingsScreenView: View {
                     offset: 0.5,
                     steps: 1
                 )
-
-                HStack {
-                    BackButtonView {
-                        
-                    }
-                    .padding(.leading, 45)
-
-                    Spacer()
-                }
             }
             Spacer()
         }

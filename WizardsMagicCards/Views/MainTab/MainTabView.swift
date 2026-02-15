@@ -6,12 +6,14 @@
 //
 
 import SwiftUI
+import AVFoundation
 
 struct MainTabView: View {
     
     @EnvironmentObject private var session: UserSession
     @State private var showAvatarPicker = false
     @State private var showCameraPicker = false
+    @State private var showCameraAccessAlert = false
     @State private var showNoCameraAlert = false
     @State private var selectedTab = 0
     private let tabBarHeight: CGFloat = 90
@@ -68,11 +70,7 @@ struct MainTabView: View {
                         },
                         onSecond: {
                             withAnimation(.easeInOut(duration: 0.25)) { self.activeOverlay = nil }
-                            if UIImagePickerController.isSourceTypeAvailable(.camera) {
-                                showCameraPicker = true
-                            } else {
-                                showNoCameraAlert = true
-                            }
+                            openCameraWithPermissionCheck()
                         }
                     )
                     .transition(.move(edge: .bottom))
@@ -101,13 +99,23 @@ struct MainTabView: View {
                 session.updateAvatar(image)
             }
         }
-        .sheet(isPresented: $showCameraPicker) {
+        .fullScreenCover(isPresented: $showCameraPicker) {
             CameraPicker { image in
                 session.updateAvatar(image)
             }
+            .ignoresSafeArea()
         }
         .alert("Camera is not available", isPresented: $showNoCameraAlert) {
             Button("OK", role: .cancel) { }
+        }
+        .alert("Camera Access Needed", isPresented: $showCameraAccessAlert) {
+            Button("Open Settings") {
+                guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
+                UIApplication.shared.open(url)
+            }
+            Button("Cancel", role: .cancel) { }
+        } message: {
+            Text("Allow camera access in Settings to take a picture.")
         }
     }
     
@@ -193,4 +201,43 @@ private struct CustomTabBarView: View {
         )
         return Path(path.cgPath)
     }
+}
+
+
+extension MainTabView {
+    private func openCameraWithPermissionCheck() {
+        guard UIImagePickerController.isSourceTypeAvailable(.camera) else {
+            showNoCameraAlert = true
+            return
+        }
+
+        let status = AVCaptureDevice.authorizationStatus(for: .video)
+
+        switch status {
+        case .authorized:
+            showCameraPicker = true
+
+        case .notDetermined:
+            AVCaptureDevice.requestAccess(for: .video) { granted in
+                DispatchQueue.main.async {
+                    if granted {
+                        showCameraPicker = true
+                    } else {
+                        showCameraAccessAlert = true
+                    }
+                }
+            }
+
+        case .denied, .restricted:
+            showCameraAccessAlert = true
+
+        @unknown default:
+            showCameraAccessAlert = true
+        }
+    }
+}
+
+#Preview {
+    MainTabView()
+        .environmentObject(UserSession())
 }

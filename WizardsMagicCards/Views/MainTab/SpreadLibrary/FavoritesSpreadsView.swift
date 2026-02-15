@@ -45,7 +45,7 @@ struct FavoritesSpreadsView: View {
                 spreadsGrid(items: favoriteSpreads)
             }
         }
-        .padding(.horizontal, 24)
+        .padding(.horizontal, 10)
     }
 
     private var emptyState: some View {
@@ -68,12 +68,9 @@ struct FavoritesSpreadsView: View {
     private func spreadsGrid(items: [SpreadItem]) -> some View {
         VStack(spacing: 18) {
             ForEach(chunk(items, size: 2), id: \.self) { row in
-                HStack(spacing: 20) {
+                HStack {
                     ForEach(row) { item in
                         SpreadsCreatorView(title: item.title, layout: item.layout)
-                    }
-                    if row.count == 1 {
-                        Spacer(minLength: 0)
                     }
                 }
             }
